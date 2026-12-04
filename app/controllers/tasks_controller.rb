@@ -2,9 +2,10 @@ class TasksController < ApplicationController
   # どの科目の課題かを、全部の処理の前に調べる
   before_action :set_course
 
-  # 一覧：この科目の課題を、締切が近い順に並べる
+  # 一覧：この科目の課題を、締切が近い順に並べる。単位の見込みも一緒に計算する
   def index
     @tasks = @course.tasks.includes(:grade_item).order(:due_on)
+    @estimate = CreditEstimate.new(@course)
   end
 
   # 登録画面：状態は「未着手」から始める
