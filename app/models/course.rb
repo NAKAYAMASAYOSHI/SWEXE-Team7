@@ -22,6 +22,11 @@ class Course < ApplicationRecord
     total_classes / 3
   end
 
+  # あと何回休めるか（上限を超えたら、マイナスになる）
+  def remaining_absences
+    max_absences - absences
+  end
+
   # 欠席が上限を超えたら「危険」
   def absence_danger?
     absences > max_absences
