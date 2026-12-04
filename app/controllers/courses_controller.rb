@@ -27,6 +27,16 @@ class CoursesController < ApplicationController
     redirect_to courses_path, notice: "科目を削除しました"
   end
 
+  # 欠席回数だけを更新する（+1 / −1 のボタンから呼ばれる）
+  def update
+    course = Course.find(params[:id])
+    if course.update(params.require(:course).permit(:absences))
+      redirect_to courses_path
+    else
+      redirect_to courses_path, notice: "更新できませんでした：#{course.errors.full_messages.join('、')}"
+    end
+  end
+
   private
 
   # 画面から受け取ってよい項目だけを決める（成績の項目も含む）

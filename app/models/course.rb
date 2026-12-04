@@ -12,8 +12,25 @@ class Course < ApplicationRecord
   validates :name, presence: true
   validates :pass_score, numericality: { only_integer: true, in: 0..100 }
   validates :total_classes, numericality: { only_integer: true, greater_than: 0 }
+  # 欠席回数は、0以上の整数にする
+  validates :absences, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   # 成績の項目があるときは、％の合計を100にする
   validate :percent_total_is_100
+
+  # 休める回数の上限（全授業回数の3分の1。小数は切り捨て）
+  def max_absences
+    total_classes / 3
+  end
+
+  # あと何回休めるか（上限を超えたら、マイナスになる）
+  def remaining_absences
+    max_absences - absences
+  end
+
+  # 欠席が上限を超えたら「危険」
+  def absence_danger?
+    absences > max_absences
+  end
 
   private
 
