@@ -11,6 +11,19 @@
         <% if course.grade_items.any? %>
           <br>成績：<%= course.grade_items.map { |g| "#{g.name}#{g.percent}%" }.join(" / ") %>
         <% end %>
+        <%# 欠席回数と、休める上限。上限を超えたら赤で危険と出す %>
+        <br>欠席：<%= course.absences %>回（休めるのは<%= course.max_absences %>回まで）
+        <% if course.absence_danger? %>
+          <strong style="color: red;">危険：欠席が多すぎます</strong>
+        <% end %>
+        <%# 欠席回数を1つ増やす／減らすボタン（0回のときは減らすボタンを出さない） %>
+        <%= button_to "欠席 +1", course_path(course), method: :patch,
+              params: { course: { absences: course.absences + 1 } }, form: { style: "display: inline;" } %>
+        <% if course.absences > 0 %>
+          <%= button_to "欠席 −1", course_path(course), method: :patch,
+                params: { course: { absences: course.absences - 1 } }, form: { style: "display: inline;" } %>
+        <% end %>
+        <br>
         <%= link_to "課題を見る", course_tasks_path(course) %>
         <%# 削除は確認メッセージを出してから実行する %>
         <%= button_to "削除", course_path(course), method: :delete,
