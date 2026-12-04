@@ -11,10 +11,16 @@
         <% if course.grade_items.any? %>
           <br>成績：<%= course.grade_items.map { |g| "#{g.name}#{g.percent}%" }.join(" / ") %>
         <% end %>
-        <%# 欠席回数と、休める上限。上限を超えたら赤で危険と出す %>
-        <br>欠席：<%= course.absences %>回（休めるのは<%= course.max_absences %>回まで）
+        <%# 欠席回数と、あと何回休めるか。少なくなるほど目立たせる %>
+        <br>欠席：<%= course.absences %>回
         <% if course.absence_danger? %>
-          <strong style="color: red;">危険：欠席が多すぎます</strong>
+          <strong style="color: red;">危険：休める上限（<%= course.max_absences %>回）を<%= -course.remaining_absences %>回超えています</strong>
+        <% elsif course.remaining_absences == 0 %>
+          <strong style="color: red;">もう休めません</strong>
+        <% elsif course.remaining_absences <= 3 %>
+          <strong style="color: orange;">あと<%= course.remaining_absences %>回しか休めません</strong>
+        <% else %>
+          （あと<%= course.remaining_absences %>回休めます）
         <% end %>
         <%# 欠席回数を1つ増やす／減らすボタン（0回のときは減らすボタンを出さない） %>
         <%= button_to "欠席 +1", course_path(course), method: :patch,
