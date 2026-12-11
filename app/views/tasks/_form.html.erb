@@ -13,7 +13,9 @@
     <p><%= f.label :grade_item_id, "成績の項目" %><br>
       <%= f.collection_select :grade_item_id, @course.grade_items, :id, :name %></p>
   <% end %>
-  <p><%= f.label :number, "第何回" %><br><%= f.number_field :number %></p>
+  <%# 「第何回」は、その科目の全授業回数（1回〜total_classes回）から選ぶ %>
+  <p><%= f.label :number, "第何回" %><br>
+    <%= f.select :number, (1..@course.total_classes).map { |n| ["第#{n}回", n] } %></p>
   <p><%= f.label :due_on, "締切" %><br><%= f.date_field :due_on %></p>
   <p><%= f.label :status, "状態" %><br><%= f.select :status, Task::STATUSES %></p>
   <p><%= f.label :max_score, "満点（わかれば）" %><br><%= f.number_field :max_score %></p>
