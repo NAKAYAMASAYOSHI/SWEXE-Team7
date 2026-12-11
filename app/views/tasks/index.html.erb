@@ -32,7 +32,7 @@
         <td><%= task.due_on %><%= "（期限切れ）" if task.overdue? %></td>
         <td><%= task.status %></td>
         <td><%= task.score.nil? ? "-" : "#{task.score} / #{task.max_score}" %></td>
-        <td><%= link_to "編集", edit_course_task_path(@course, task) %></td>
+        <td><%= link_to "編集", edit_course_task_path(@course, task) %> <%= button_to "削除", course_task_path(@course, task), method: :delete, form: { style: "display: inline;", data: { turbo_confirm: "この課題を削除しますか？" } } %></td>
       </tr>
     <% end %>
   </table>
