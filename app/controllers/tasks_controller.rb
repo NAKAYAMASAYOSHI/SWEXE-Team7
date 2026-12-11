@@ -40,6 +40,12 @@ class TasksController < ApplicationController
     end
   end
 
+  # 削除ボタンを押したとき：この課題を消して一覧へ
+  def destroy
+    @course.tasks.find(params[:id]).destroy
+    redirect_to course_tasks_path(@course), notice: "課題を削除しました"
+  end
+
   private
 
   def set_course
