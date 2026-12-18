@@ -9,7 +9,6 @@ gem "propshaft"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1", group: [:development, :test]
 gem "pg", group: :production
-bundle install --without production
 
 
 # Use the Puma web server [https://github.com/puma/puma]
