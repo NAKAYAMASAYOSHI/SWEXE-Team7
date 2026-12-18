@@ -167,3 +167,11 @@ erDiagram
 - [ ] 課題の具体性：身近な実在のペインに基づいているか？
 - [ ] 連動性：ユーザーストーリーと画面・データモデルが破綻なく繋がっているか？
 - [ ] ボリュームの妥当性：第14回までに2名で作りきれる規模感か？
+
+## 公開（Render）
+- 公開URL：https://swexe-team7.onrender.com
+- 設定：Ruby / Free / Region Singapore
+- Build Command：./bin/render-build.sh
+- Start Command：bundle exec puma -C config/puma.rb
+- 環境変数：DATABASE_URL,RAILS_MASTER_KEY,WEB_CONCURRENCY
+- 注意：無料枠のため、しばらく使わないと止まる。再開に1分ほどかかる。再起動すると、データはサンプルの状態に戻る
