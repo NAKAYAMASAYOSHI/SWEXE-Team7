@@ -1,5 +1,6 @@
 # 発表用のサンプルデータ。データベースを最初に作ったときだけ入る。
-unless Course.exists?
+# すでに科目があるときは、何もしない（二重に入れない）
+return if Course.exists?
   # 科目と、成績の項目（合計100%）
   course = Course.new(name: "ソフトウェア開発演習", pass_score: 60, total_classes: 15, absences: 2)
   course.grade_items.build(name: "課題", percent: 40)
@@ -18,4 +19,6 @@ unless Course.exists?
 
   # 小テスト
   quiz.tasks.create!(number: 1, due_on: Date.current - 14, status: "返却済み", max_score: 10, score: 7)
+
+  
 end
