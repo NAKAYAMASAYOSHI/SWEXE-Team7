@@ -258,13 +258,14 @@ bin/rails server -b 0.0.0.0
 
 ## 7. 公開（Render）
 
-
-- 公開URL：（Renderで出たURLを書く）
-- 設定：Ruby / Free / Region Singapore
-- Build Command：`bundle install && bin/rails assets:precompile`
-- Start Command：`bin/rails db:prepare && bin/rails server`
-- 環境変数：`RAILS_MASTER_KEY`、`RUBY_VERSION`（3.4.9）、`WEB_CONCURRENCY`（2）
-- 注意：無料枠のため、しばらく使わないと止まる。再開に1分ほどかかる。再起動すると、データはサンプルの状態に戻る。
+- 公開URL：https://swexe-team7.onrender.com
+- 構成：Web Service（Ruby / Free）と、Postgres（Free）
+- Build Command：`./bin/render-build.sh`
+- Start Command：`bundle exec puma -C config/puma.rb`
+- 環境変数：`RAILS_MASTER_KEY`、`DATABASE_URL`（Postgres の URL）
+- 開発（Codespaces）は SQLite、公開（Render）は PostgreSQL を使う。
+- サンプルデータは `db/seeds.rb`。最初のデプロイで入る。
+- 注意：Free の Web Service は、しばらく使わないと止まる。再開に1分ほどかかる。Free の Postgres は、30日たつと使えなくなる。
 
 
 ## 8. 開発の進め方
